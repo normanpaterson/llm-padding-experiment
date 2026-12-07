@@ -2,6 +2,28 @@
 
 *December 2026*
 
+## Summary
+
+When a language model is asked for more ideas than its input supports, does it
+pad the list with filler? In a 36-call pilot, I asked Claude Haiku, Sonnet and
+Opus 5.5 for 5 or 25 ways a small bakery could use AI, under three different
+instructions.
+
+- **No blatant filler:** none of the 421 ideas was an empty placeholder like
+  the one that started this, and none of the models used an explicit option to
+  stop early.
+- **"At least N" produced more than N:** asked for at least 25, models
+  returned 26 to 30.
+- **Long lists drifted toward generic advice in the smaller models:** late in a
+  25-idea list, about half of Haiku's and Sonnet's ideas referenced the
+  business's actual details, compared with 92% of Opus's.
+
+**Bottom line:** obvious padding didn't appear, but the task was too easy to
+make the models run out of ideas, so this pilot can't yet say what they do when
+they truly run out. The drift toward generic ideas in smaller models is the
+lead worth testing properly, with harder inputs, repeated runs and human
+labeling.
+
 > **Disclosure: co-authored with Claude.** This post was written together with
 > Claude (Anthropic's AI model, Claude Opus 5.5, working in Claude Code). Claude
 > designed the experiment with me, wrote the code, ran it, wrote the
@@ -142,6 +164,23 @@ filler, and that models would rarely admit running out. The first couldn't be
 tested at the counts that matter. The second was close to backwards: the
 largest model drifted *least*. The third came true, but for a reason I didn't
 expect, which is that the models probably weren't running out.
+
+## Conclusion
+
+The failure that started this, an empty "x" placeholder, did not reproduce
+across 421 ideas from three current models. If padding happens, it is not in
+that blatant form, at least not when the task leaves room for real ideas.
+
+What did show up is subtler. When asked for long lists, the two smaller models
+filled the later part with advice that could apply to any bakery, while the
+largest model kept tying ideas to the details it was given. If that holds up in
+the full run, it matters for anyone building on these models: a length filter
+like mine catches nothing, and a cheaper model may meet a "give me N" request
+by quietly getting more generic rather than by visibly failing.
+
+Two practical takeaways, with the caveat that this is one small pilot:
+"aim for N" kept counts exact where "at least N" overshot, and checking whether
+outputs still reference the user's actual input is a cheap way to spot drift.
 
 ## Limitations
 
